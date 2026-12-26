@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>JEE 2028 Beast OS</title>
+<meta name="claude:search" content="A study cockpit for JEE Main and Advanced 2028 preparation. It has exam countdowns, a focus timer, a Class 11 and 12 syllabus tracker, a PYQ question vault that flags duplicates, PYQ pace planning, mock test charts and a mistake notebook. Dark dashboard style, usable as a study planner or PYQ tracker.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cpath fill='%2307090D' d='M0 0h512v512H0z'/%3E%3Cg fill='none' stroke-width='34' stroke-miterlimit='2'%3E%3Cpath stroke='%2300E5FF' d='M114 196l30-28h52l28 28v30L114 344h116'/%3E%3Cpath stroke='%23FFB300' d='M310 168h58l22 22v42l-22 22h-58l-22-22v-42zm0 86h58l28 28v34l-28 28h-58l-28-28v-34z'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512' viewBox='0 0 512 512'%3E%3Cpath fill='%2307090D' d='M0 0h512v512H0z'/%3E%3Cg fill='none' stroke-width='34' stroke-miterlimit='2'%3E%3Cpath stroke='%2300E5FF' d='M114 196l30-28h52l28 28v30L114 344h116'/%3E%3Cpath stroke='%23FFB300' d='M310 168h58l22 22v42l-22 22h-58l-22-22v-42zm0 86h58l28 28v34l-28 28h-58l-28-28v-34z'/%3E%3C/g%3E%3C/svg%3E">
+<meta name="theme-color" content="#07090d">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.383.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@babel/standalone@7.26.4/babel.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:#07090D;color:#E6EAF2;font-family:Manrope,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#07090D;z-index:30}
+.card{background:#0E1219;border:1px solid #1C2331;border-radius:18px;padding:20px;min-width:0}
+.lift{background:#161C27;transition:transform .2s,border-color .2s}.lift:hover{transform:translateY(-2px);border-color:#334155}
+.glow{background-image:radial-gradient(90% 70% at 30% 0%,var(--g,rgba(34,211,238,.15)),transparent 70%)}
+.kpi{font-weight:800;letter-spacing:-.04em;line-height:1}
+.glass{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(7,9,13,.75);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid #1C2331}
+.chip{border:1px solid #1C2331;background:#0E1219;border-radius:999px;padding:4px 10px;font-size:12px;white-space:nowrap}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:#0E1219;border:1px solid #1C2331;border-radius:20px;padding:3px}
+.seg button{padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600;color:#94A3B8;transition:background .2s,color .2s}
+.seg button.on{background:#263042;color:#fff}
+#root input:not([type=checkbox]),#root select,#root textarea{background:#07090D;border:1px solid #263042;border-radius:10px;padding:6px 10px;font-size:13px;min-width:0;color:#E6EAF2}
+.btn{background:#161C27;border:1px solid #263042;border-radius:999px;padding:6px 14px;font-size:13px;font-weight:600;transition:transform .15s,border-color .15s}
+.btn:hover{border-color:#475569}.btn:active{transform:scale(.96)}
+.btn.on{background:#0E3A46;border-color:#22D3EE}
+.btn:disabled,.seg button:disabled,select:disabled{opacity:.45}
+.view{animation:rise .3s ease}@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:60;background:#161C27;border:1px solid #A78BFA;border-radius:999px;padding:9px 18px;font-size:13px;font-weight:600;width:max-content;max-width:90vw;animation:pop .25s ease}
+@keyframes pop{from{opacity:0;margin-bottom:-10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#root h2{font-weight:800;margin-bottom:12px}
+table{width:100%;font-size:13px;border-collapse:collapse}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid #1C2331;white-space:nowrap}
+th{color:#94a3b8;font-weight:600}
+</style>
+</head>
+<body>
+<div id="root" style="padding:24px">Loading Beast OS…</div>
+<script type="text/babel" data-presets="react">
+const {useState,useEffect}=React;
+const KEY='beast2028.v1';
+const iso=(t=Date.now())=>new Date(t-new Date(t).getTimezoneOffset()*6e4).toISOString().slice(0,10);
+const ago=n=>iso(Date.now()-n*864e5);
+const days=(a,b)=>Math.round((Date.parse(a)-Date.parse(b))/864e5);
+const plus=(d,n)=>new Date(Date.parse(d)+n*864e5).toISOString().slice(0,10);
+const uid=()=>Math.random().toString(36).slice(2,9);
+const opt=a=>a.map(x=>[x,x]);
+const SUB={P:['Physics','#22D3EE'],C:['Chemistry','#34D399'],M:['Maths','#FBBF24']};
+const STAGES=['Notes','Sheet','Ref Book','Main PYQ','Adv PYQ','Mastered'];
+const ACTS=['Notes','Coaching Sheet','Reference Book','Main PYQs','Adv PYQs','Revision','Mock Test'];
+const TAGS=['Concept Gap','Silly Calc','Formula Forgot','Reading Trap','Time Pressure','Unattempted Solvable'];
+const GAPS=[3,7,21];
+const VIEWS=[['Command Center','LayoutDashboard'],['Dual Syllabus','Table'],['PYQ & Drills','Target'],['Test & Mistake Lab','FlaskConical'],['Data & Settings','Settings']];
+const LIST='11P Errors & Measurement L;11P Kinematics M;11P Laws of Motion H;11P Work, Energy & Power H;11P Rotational Motion H;11P Gravitation M;11P Thermodynamics H;11P Oscillations & Waves M;11c Mole Concept M;11c Equilibrium H;11o General Organic Chemistry H;11o Hydrocarbons M;11i Periodic Table L;11i Chemical Bonding H;11c Atomic Structure M;11M Quadratic Equations M;11M Complex Numbers M;11M Sequences & Series H;11M Trigonometry M;11M Straight Lines & Circles H;11M Conic Sections H;11M Permutations & Combinations M;12P Electrostatics H;12P Current Electricity H;12P Magnetism H;12P EMI & AC M;12P Ray & Wave Optics H;12P Modern Physics H;12c Solutions M;12c Electrochemistry H;12c Chemical Kinetics M;12i Coordination Compounds H;12o Aldehydes & Ketones H;12o Haloalkanes M;12M Matrices & Determinants H;12M Limits & Continuity M;12M Differentiation & AOD H;12M Integrals H;12M Vectors & 3D H;12M Probability M';
+const BOOKS=['Main Chapterwise','Coaching Module','Advanced Archive'];
+const QS=`0|1|12|A particle is projected at 20 m/s at 30° to the horizontal. Find its time of flight.
+1|1|7|A particle is projected at 40 m/s at 45° to the horizontal. Find its time of flight.
+0|2|3|A block of mass 2 kg slides down a 30° incline with friction coefficient 0.2. Find its acceleration.
+1|2|18|A 2 kg block slides down a 30° incline (friction coefficient 0.2). Find its acceleration.
+0|4|5|A solid sphere rolls without slipping down an incline. Find the acceleration of its centre.
+2|4|9|A disc and a ring of equal mass roll down the same incline. Which reaches the bottom first?
+0|8|2|How many moles of oxygen are needed to burn 2 mol of methane completely?
+1|9|11|Find the pH of a 0.01 M HCl solution at 298 K.
+0|9|14|Find the pH of a 0.001 M HCl solution at 298 K.
+1|10|4|Arrange methyl, ethyl, isopropyl and tert-butyl carbocations in order of stability.
+2|10|1|Arrange the methyl, ethyl, isopropyl, tert-butyl carbocations in order of stability.
+0|15|8|If the roots of x^2 - 5x + k = 0 differ by 1, find k.
+1|15|2|Find k if both roots of x^2 - 2kx + k^2 - 1 = 0 lie between -2 and 4.
+0|17|6|Find the sum to n terms of the series 1 + 2x + 3x^2 + 4x^3.
+2|17|10|Find the sum of the series 1 + 2x + 3x^2 + 4x^3 to n terms.
+0|22|4|Two charges of 2 μC and 8 μC are 30 cm apart. Where is the electric field zero?
+2|22|12|A charge sits at one corner of a cube. Find the flux through the cube.
+0|23|9|Resistors of 4 Ω and 12 Ω are connected in parallel. Find the equivalent resistance.
+1|23|15|Resistors of 6 Ω and 3 Ω are connected in parallel. Find the equivalent resistance.
+1|29|6|Find the EMF of a Daniell cell when both ion concentrations are 1 M.
+0|37|1|Evaluate the integral of x e^x from 0 to 1.
+1|37|22|Evaluate the integral of x e^x from 0 to 1.
+2|37|5|Evaluate the integral of sin x / (sin x + cos x) from 0 to π/2.
+2|39|3|Three dice are thrown. Find the probability that the sum is 10.`;
+const STOP=['a','an','the','of','is','its','to','in','with','and','at'];
+const words=t=>new Set(t.toLowerCase().replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w&&!STOP.includes(w)));
+const jac=(a,b)=>{const A=words(a),B=words(b);let n=0;A.forEach(x=>{if(B.has(x))n++});return n/(A.size+B.size-n||1)};
+const nums=t=>(t.match(/\d+(\.\d+)?/g)||[]).sort().join();
+const bare=t=>t.replace(/\d+(\.\d+)?/g,' ');
+const match=(a,b)=>nums(a)===nums(b)?(jac(a,b)>=0.75?'dup':null):(jac(bare(a),bare(b))>=0.75?'rep':null);
+const dupes=qs=>{const o={};qs.forEach((x,i)=>{for(const p of qs.slice(0,i)){const k=!o[p.id]&&match(p.text,x.text);if(k){o[x.id]={of:p,kind:k};break}}});return o};
+const mk=(id,cls,k,name,w,mt=150,at=40)=>({id,cls,name,w,s:k==='P'||k==='M'?k:'C',sub:{c:'Physical',o:'Organic',i:'Inorganic'}[k]||'',stage:0,conf:2,last:iso(),back:false,src:'',main:0,mt,adv:0,at});
+
+function seed(){
+  const src={P:'HC Verma',c:'N. Awasthi',o:'MS Chauhan',i:'NCERT',M:'Cengage'};
+  const ch=LIST.split(';').map((x,i)=>{const cls=+x.slice(0,2),k=x[2],o=cls===11;
+    return {...mk('c'+i,cls,k,x.slice(4,-2),x.slice(-1)),stage:o?1+(i*5)%6:(i*3)%4,conf:o?1+(i*7)%5:1+(i*3)%4,last:ago(o?(i*11)%34:(i*7)%20),back:[0,4,5,16,22].includes(i),src:src[k],main:o?10+(i*29)%120:(i*17)%60,adv:o?(i*7)%28:(i*5)%10}});
+  const logs=[];
+  for(let d=83;d>=0;d--){ if(d>11&&d%9===4)continue; const n=d?2+(d%3===0?1:0):1;
+    for(let k=0;k<n;k++){const c=ch[(d*7+k*13)%ch.length];logs.push({d:ago(d),min:70+(d*37+k*53)%90,s:c.s,ch:c.id,act:ACTS[(d+k)%6]})}}
+  return {v:2,ch,logs,qs:QS.split('\n').map((l,i)=>{const [b,c,no,text]=l.split('|');return {id:'q'+i,book:BOOKS[b],ch:'c'+c,no,text,solved:[0,2,6,9,13,20].includes(i),skip:false}}),
+    cfg:{s1:'2028-01-22',s2:'2028-04-03',adv:'2028-05-21',ss:'2027-01-01',se:'2027-01-29',hrs:8,mq:150,aq:40},
+    drills:[['c4','Adv','JEE Advanced 15-year archive',20,12,1],['c10','Main','Chapterwise Main PYQ book',30,24,3],['c23','Main','Coaching sheet',25,17,5]].map(([c,type,book,att,cor,n],i)=>({id:'d'+i,ch:c,type,book,att,cor,d:ago(n)})),
+    tests:[{id:'t1',name:'Part Test: Mechanics + GOC',type:'Part',ed:ago(35),rd:ago(31),p:52,c:61,m:38,max:300,acc:64,note:'Batch average 132, rank 18 of 60'},{id:'t2',name:'JEE Main Full Mock 1',type:'Main',ed:ago(9),rd:ago(7),p:64,c:72,m:49,max:300,acc:71,note:'Batch average 138, top 10 scored 210+'}],
+    miss:[['c4','Concept Gap','Used kinetic friction in pure rolling. Check the no-slip condition first.',22],['c10','Reading Trap','Missed “least stable” carbocation. Underline the qualifier.',8],['c17','Silly Calc','Sign slip while subtracting in an AGP.',7],['c6','Formula Forgot','Adiabatic work expression.',3],['c9','Time Pressure','Left a buffer pH question for the end.',15],['c20','Unattempted Solvable','Skipped a tangent question that was one step in slope form.',4]].map(([c,tag,note,n],i)=>({id:'m'+i,ch:c,tag,note,d:ago(n),r:[i===0,false,false]})),
+    top:{date:iso(),items:['Rotational Motion sheet, 2 hours','40 Main PYQs with review','Clear due mistake re-attempts'].map(t=>({t,ok:false}))},
+    sched:{date:iso(),done:[false,false,false],times:['05:30–08:00','14:00–20:00','22:00–22:45']},
+    timer:{mode:'50',phase:'focus',on:false,start:0,acc:0,s:'P',ch:'c4',act:'Main PYQs'},
+    ui:{view:0,open:window.innerWidth>900,cls:'All',sub:'All',back:false,over:false,find:'',scope:'All',advOnly:false,tag:'All'}};
+}
+const valid=d=>d&&d.v===2&&['ch','logs','drills','tests','miss','qs'].every(k=>Array.isArray(d[k]))&&d.cfg&&d.timer&&d.top&&d.sched&&d.ui;
+const migrate=d=>d&&d.v===1?{...d,v:2,qs:seed().qs}:d;
+let BOOT='';
+const load=()=>{let raw=null;try{raw=localStorage.getItem(KEY);const d=migrate(JSON.parse(raw));if(valid(d))return d}catch(e){}
+  if(raw){BOOT='Saved data was unreadable. Seed data loaded.';try{localStorage.setItem(KEY+'.corrupt',raw)}catch(e){}}return seed()};
+const cap=t=>t.mode==='sw'?Infinity:60*(t.mode==='50'?(t.phase==='focus'?50:10):(t.phase==='focus'?90:20));
+const elapsed=(t,now)=>Math.max(0,(t.acc+(t.on?now-t.start:0))/1000);
+const clock=s=>{s=Math.floor(s);const h=Math.floor(s/3600),p=n=>String(n).padStart(2,'0');return (h?h+':':'')+p(Math.floor(s/60)%60)+':'+p(s%60)};
+const stale=c=>Math.max(0,days(iso(),c.last));
+const roi=(c,miss)=>{const n=miss.filter(m=>m.ch===c.id).length,s=stale(c);
+  return {c,n,s,score:Math.round(({H:30,M:18,L:8}[c.w]+(5-c.conf)*8+Math.min(s,60)/2+(s>14?10:0)+n*9)*(c.stage>=6?0.6:1))}};
+
+const Ic=({n,s=18})=>{const d=window.lucide&&(lucide.icons?.[n]||lucide[n]);if(!d)return <span>•</span>;const k=d[0]==='svg'?d[2]:d;
+  return <svg className="shrink-0" width={s} height={s} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">{k.map(([T,a],i)=><T key={i} {...a}/>)}</svg>};
+function Del({on,label}){const [a,setA]=useState(false);
+  return <button className={label?'btn text-rose-400':'text-rose-400 text-xs p-1'} aria-label={label||'Delete'} onClick={()=>{if(a){on();setA(false)}else setA(true)}} onBlur={()=>setA(false)}>{a?'Confirm?':label||<Ic n="Trash2" s={15}/>}</button>}
+const Bar=({l,v,max,c,t})=><div className="text-xs mb-2"><div className="flex justify-between gap-2"><span>{l}</span><span>{t??v}</span></div><div className="h-2 rounded bg-[#1C2331]"><div className="h-2 rounded" style={{width:Math.max(0,Math.min(100,v/(max||1)*100))+'%',background:c,transition:'width .8s ease'}}/></div></div>;
+const Ring=({p,c,size=72,w=7,children})=>{const r=(size-w)/2,C=2*Math.PI*r,a={cx:size/2,cy:size/2,r,fill:'none',strokeWidth:w};
+  return <div className="relative grid place-items-center shrink-0 mx-auto" style={{width:size,height:size}}><svg width={size} height={size} className="absolute inset-0 -rotate-90"><circle {...a} stroke="#1C2331"/><circle {...a} stroke={c} strokeLinecap="round" strokeDasharray={C} strokeDashoffset={C*(1-Math.max(0,Math.min(1,p||0)))} style={{transition:'stroke-dashoffset .8s ease'}}/></svg><div className="relative text-center">{children}</div></div>};
+const Seg=({v,set,o,disabled})=><div className="seg">{o.map(([k,l])=><button key={k} disabled={disabled} className={v===k?'on':''} onClick={()=>set(k)}>{l}</button>)}</div>;
+function Line({pts}){
+  if(!pts.length)return <p className="text-sm text-gray-500">Log a test to see the trend.</p>;
+  const x=i=>35+i*250/Math.max(1,pts.length-1),y=v=>110-Math.max(0,Math.min(100,v));
+  return <svg viewBox="0 0 310 130" className="w-full">{[0,50,100].map(g=><g key={g}><line x1="22" x2="300" y1={y(g)} y2={y(g)} stroke="#1C2331"/><text x="0" y={y(g)+3} fontSize="9" fill="#6b7280">{g}%</text></g>)}
+    <polygon fill="#22D3EE" opacity=".12" points={x(0)+',110 '+pts.map((p,i)=>x(i)+','+y(p.y)).join(' ')+' '+x(pts.length-1)+',110'}/><polyline fill="none" stroke="#22D3EE" strokeWidth="2" points={pts.map((p,i)=>x(i)+','+y(p.y)).join(' ')}/>
+    {pts.map((p,i)=><g key={i} textAnchor="middle" fontSize="9"><circle cx={x(i)} cy={y(p.y)} r="3" fill="#22D3EE"/><text x={x(i)} y={y(p.y)-6} fill="#fff">{p.y}</text><text x={x(i)} y="126" fill="#9ca3af">{p.x}</text></g>)}</svg>}
+function Form({title,fields,init,save,close,inline}){
+  const [v,setV]=useState(init),[err,setErr]=useState('');
+  const set=(k,x)=>setV(o=>({...o,[k]:x}));
+  const go=()=>{const e=save(v);setErr(e||'');if(!e){inline?setV(o=>({...o,att:'',cor:''})):close()}};
+  const body=fields.map(([k,l,type,options])=><label key={k} className={'text-xs text-gray-400 flex flex-col gap-1 '+(type==='area'?'col-span-2':'')}>{l}
+    {options?<select value={v[k]} onChange={e=>set(k,e.target.value)}>{options.map(([a,b])=><option key={a} value={a}>{b}</option>)}</select>
+    :type==='book'?<><input list="bk" value={v[k]} onChange={e=>set(k,e.target.value)}/><datalist id="bk">{BOOKS.map(b=><option key={b} value={b}/>)}</datalist></>
+    :type==='area'?<textarea rows="3" value={v[k]} onChange={e=>set(k,e.target.value)}/>
+    :<input type={type||'text'} className={inline?'w-32':''} value={v[k]} onChange={e=>set(k,e.target.value)}/>}</label>);
+  if(inline)return <div className="flex flex-wrap items-end gap-2">{body}<button className="btn on" onClick={go}>+ Log Questions</button><span className="text-rose-400 text-xs">{err}</span></div>;
+  return <div className="fixed inset-0 z-40 bg-black/70 flex items-center justify-center p-3" onClick={close}>
+    <div className="card w-full max-w-lg max-h-[85vh] overflow-auto grid grid-cols-2 gap-2" onClick={e=>e.stopPropagation()}>
+      <h2 className="col-span-2">{title}</h2>{body}<div className="col-span-2 text-rose-400 text-xs">{err}</div>
+      <button className="btn" onClick={close}>Cancel</button><button className="btn on" onClick={go}>Save</button></div></div>}
+
+function App(){
+  const [db,setDb]=useState(load);
+  const [now,setNow]=useState(Date.now());
+  const [form,setForm]=useState(null);
+  const [pal,setPal]=useState(false);
+  const [q,setQ]=useState('');
+  const [sel,setSel]=useState(0);
+  const [msg,setMsg]=useState(()=>BOOT);
+  const [dump,setDump]=useState('');
+  const [pick,setPick]=useState('');
+  const {cfg,ch,timer:t,ui}=db;
+  const today=iso(now),busy=t.on||t.acc>0;
+  const up=(k,v)=>setDb(d=>({...d,[k]:typeof v==='function'?v(d[k]):v}));
+  const setUI=(k,v)=>up('ui',u=>({...u,[k]:v}));
+  const setCfg=(k,v)=>up('cfg',c=>({...c,[k]:v}));
+  const setTimer=p=>up('timer',x=>({...x,...p}));
+  const setCh=(id,p)=>up('ch',l=>l.map(c=>c.id===id?{...c,...p}:c));
+  const upsert=(k,x)=>up(k,l=>l.some(y=>y.id===x.id)?l.map(y=>y.id===x.id?x:y):[...l,x]);
+  const drop=(k,id)=>up(k,l=>l.filter(y=>y.id!==id));
+  const nm=id=>ch.find(c=>c.id===id)?.name||'Removed chapter';
+  const dup=React.useMemo(()=>dupes(db.qs),[db.qs]);
+  const pendingDup=db.qs.filter(x=>dup[x.id]?.kind==='dup'&&!x.skip).length;
+  const mastery=s=>{const l=ch.filter(c=>!s||c.s===s);return l.length?l.reduce((a,c)=>a+c.stage,0)/(6*l.length):0};
+  const dueN=db.miss.filter(m=>{const n=m.r.indexOf(false);return n>=0&&days(today,m.d)>=GAPS[n]}).length;
+  const badge=[(db.top.date===today?db.top.items.filter(x=>x.ok).length:0)+'/3',Math.round(mastery()*100)+'%',pendingDup||'',dueN||'',''];
+  const tone=['','text-cyan-300','text-violet-300','text-rose-400',''];
+  const pill=!cfg.ss||!cfg.se?'Set sprint dates':today<cfg.ss?'Sprint in '+days(cfg.ss,today)+'d':today<=cfg.se?'Sprint day '+(days(today,cfg.ss)+1)+' of '+(days(cfg.se,cfg.ss)+1):'Sprint ended';
+  const face=clock(t.mode==='sw'?elapsed(t,now):Math.ceil(Math.max(0,cap(t)-elapsed(t,now))));
+  const logN=React.useRef(db.logs.length);
+  useEffect(()=>{if(db.logs.length===logN.current+1)setMsg('Logged '+db.logs[db.logs.length-1].min+' minutes');logN.current=db.logs.length},[db.logs]);
+  useEffect(()=>{if(!msg)return;const i=setTimeout(()=>setMsg(''),2800);return()=>clearTimeout(i)},[msg]);
+  const merge=()=>{up('qs',l=>l.map(x=>dup[x.id]?.kind==='dup'?{...x,skip:true}:x));setMsg('Skipped '+pendingDup+' duplicate copies')};
+  const openQ=()=>setForm({title:'Add question',fields:[['book','Book','book'],['no','Question number','number'],['ch','Chapter',0,chOpts],['text','Question text','area']],
+    init:{book:BOOKS[0],no:'',ch:t.ch,text:''},save:v=>{if(!v.book.trim())return 'Name the book.';const text=v.text.trim();if(text.length<10)return 'Enter at least 10 characters of the question.';
+      const hit=db.qs.find(x=>match(x.text,text));up('qs',l=>[...l,{id:uid(),book:v.book.trim(),no:v.no||'?',ch:v.ch,text,solved:false,skip:false}]);
+      setMsg(hit?(match(hit.text,text)==='dup'?'Saved. Duplicate of ':'Saved. Same pattern as ')+hit.book+' Q'+hit.no:'Question saved')}});
+
+  const toggle=()=>setDb(d=>{const x=d.timer,n=Date.now();return {...d,timer:x.on?{...x,on:false,acc:x.acc+n-x.start}:{...x,on:true,start:n}}});
+  const finish=auto=>setDb(d=>{const x=d.timer,n=Date.now(),focus=x.phase==='focus',min=Math.round(Math.min(elapsed(x,n),cap(x))/60),c=d.ch.find(y=>y.id===x.ch),log=focus&&min>0&&c,next=auto&&focus&&x.mode!=='sw';
+    return {...d,logs:log?[...d.logs,{d:iso(),min,s:c.s,ch:c.id,act:x.act}]:d.logs,ch:log&&x.act!=='Mock Test'?d.ch.map(y=>y.id===c.id?{...y,last:iso()}:y):d.ch,timer:{...x,acc:0,start:n,on:next,phase:next?'break':'focus'}}});
+  useEffect(()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}},[db]);
+  useEffect(()=>{const i=setInterval(()=>setNow(Date.now()),1000);return()=>clearInterval(i)},[]);
+  useEffect(()=>{if(t.on&&elapsed(t,now)>=cap(t))finish(true)},[now]);
+  const openPal=()=>{setPal(true);setQ('');setSel(0)};
+  useEffect(()=>{const f=e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();openPal()}if(e.key==='Escape'){setPal(false);setForm(null)}};addEventListener('keydown',f);return()=>removeEventListener('keydown',f)},[]);
+
+  const chOpts=ch.map(c=>[c.id,c.name+' ('+c.cls+')']);
+  const logForm={title:'Log questions',fields:[['ch','Chapter',0,chOpts],['type','Level',0,opt(['Main','Adv'])],['att','Attempted','number'],['cor','Correct','number'],['book','Book or source'],['d','Date','date']],
+    init:{ch:t.ch,type:'Main',att:'',cor:'',book:'',d:today},
+    save:v=>{const a=+v.att,c=+v.cor,k=v.type==='Main'?'main':'adv';
+      if(!ch.some(x=>x.id===v.ch))return 'Pick a chapter.';
+      if(!(a>0&&Number.isInteger(a)))return 'Enter how many you attempted.';
+      if(v.cor===''||c<0||c>a||!Number.isInteger(c))return 'Correct must be from 0 to attempted.';
+      if(!v.d)return 'Pick a date.';
+      setDb(d=>({...d,drills:[{id:uid(),ch:v.ch,type:v.type,book:v.book,att:a,cor:c,d:v.d},...d.drills],ch:d.ch.map(x=>x.id===v.ch?{...x,[k]:x[k]+a,last:v.d>x.last?v.d:x.last}:x)}));setMsg('Logged '+a+' questions')}};
+  const delDrill=r=>{const k=r.type==='Main'?'main':'adv';setDb(d=>({...d,drills:d.drills.filter(x=>x.id!==r.id),ch:d.ch.map(x=>x.id===r.ch?{...x,[k]:Math.max(0,x[k]-r.att)}:x)}))};
+  const openTest=x=>setForm({title:x?'Edit test':'Log mock test',fields:[['name','Test name'],['type','Type',0,opt(['Part','Full','Main','Adv'])],['ed','Exam date','date'],['rd','Result date','date'],['p','Physics marks','number'],['c','Chemistry marks','number'],['m','Maths marks','number'],['max','Max total','number'],['acc','Accuracy %','number'],['note','Batch or peer comparison','area']],
+    init:x||{id:uid(),name:'',type:'Main',ed:today,rd:today,p:'',c:'',m:'',max:300,acc:'',note:''},
+    save:v=>{if(!v.name.trim())return 'Name the test.';if(!v.ed)return 'Pick the exam date.';if(!(+v.max>0))return 'Max total must be above 0.';if(+v.acc<0||+v.acc>100)return 'Accuracy must be 0 to 100.';
+      upsert('tests',{...v,p:+v.p,c:+v.c,m:+v.m,max:+v.max,acc:+v.acc});setMsg('Test saved')}});
+  const openMiss=x=>setForm({title:x?'Edit mistake':'Add mistake',fields:[['ch','Chapter',0,chOpts],['tag','Error type',0,opt(TAGS)],['d','Date','date'],['note','What went wrong and the fix','area']],
+    init:x||{id:uid(),ch:t.ch,tag:TAGS[0],d:today,note:'',r:[false,false,false]},
+    save:v=>{if(!v.note.trim())return 'Write what went wrong.';if(!v.d)return 'Pick a date.';upsert('miss',v);setMsg('Mistake saved')}});
+  const openCh=()=>setForm({title:'Add chapter',fields:[['name','Chapter name'],['cls','Class',0,opt(['11','12'])],['k','Subject',0,[['P','Physics'],['c','Physical Chem'],['o','Organic Chem'],['i','Inorganic Chem'],['M','Maths']]],['w','Weightage',0,opt(['H','M','L'])]],
+    init:{name:'',cls:'12',k:'P',w:'M'},save:v=>{if(!v.name.trim())return 'Enter a name.';up('ch',l=>[...l,mk(uid(),+v.cls,v.k,v.name.trim(),v.w,cfg.mq,cfg.aq)]);setMsg('Chapter added')}});
+
+  const command=()=>{
+    const byDay={};db.logs.forEach(l=>byDay[l.d]=(byDay[l.d]||0)+l.min);
+    let streak=0,i=byDay[today]?0:1;while(byDay[ago(i)]){streak++;i++}
+    const queue=ch.map(c=>roi(c,db.miss)).sort((a,b)=>b.score-a.score).slice(0,3);
+    const done=db.sched.date===today?db.sched.done:[false,false,false];
+    const tops=db.top.date===today?db.top.items:db.top.items.map(x=>({...x,ok:false}));
+    const setTop=(n,p)=>up('top',{date:today,items:tops.map((x,j)=>j===n?{...x,...p}:x)});
+    const sprint=!cfg.ss||!cfg.se?'Set dates':today<cfg.ss?'Starts in '+days(cfg.ss,today)+'d':today<=cfg.se?(days(cfg.se,today)+1)+'d left':'Ended';
+    return <>
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {[['JEE Main 2028 Session 1','s1',1],['Main 2028 Session 2','s2'],['JEE Advanced 2028','adv']].map(([l,k,big])=>{const s=(Date.parse(cfg[k]+'T09:00')-now)/1000;
+          return <div key={k} className={'card flex flex-col justify-between gap-2 '+(big?'glow col-span-2 row-span-2':'lift')}><div className="text-sm text-slate-400">{l}</div>
+            <div><span className={'kpi '+(big?'text-8xl':'text-4xl')}>{s>0?Math.floor(s/86400):s<=0?'Passed':'Set date'}</span>{s>0&&<span className="text-slate-400 ml-2">days</span>}</div>
+            {big&&<div className="kpi text-3xl text-cyan-300">{s>0?clock(s%86400):''}</div>}
+            <div className="text-xs text-slate-500">{cfg[k]}{['2028-01-22','2028-04-03','2028-05-21'].includes(cfg[k])?' (estimate)':''}</div></div>})}
+        <div className="card lift"><div className="text-sm text-slate-400">Sprint window</div><div className="kpi text-2xl my-2">{sprint}</div>
+          <div className="flex flex-col gap-1">{['ss','se'].map(k=><input key={k} type="date" aria-label={k==='ss'?'Sprint start':'Sprint end'} value={cfg[k]} onChange={e=>setCfg(k,e.target.value)}/>)}</div></div>
+        <div className="card lift"><div className="text-sm text-slate-400 mb-3">Syllabus progress</div><div className="flex justify-between gap-1">{Object.entries(SUB).map(([k,[l,c]])=><div key={k} className="text-center text-[11px] text-slate-400"><Ring p={mastery(k)} c={c} size={48} w={5}><b className="text-white">{Math.round(mastery(k)*100)}%</b></Ring>{l.slice(0,4)}</div>)}</div></div>
+      </div>
+      <div className="card flex flex-col lg:flex-row gap-2">{['Morning Self-Study','Coaching Block','Wind-Down / Sleep Gate'].map((l,n)=><label key={l} className={'flex-1 flex items-center gap-2 rounded-lg p-2 border '+(done[n]?'border-emerald-500 bg-emerald-950/40':'border-[#1C2331]')}>
+        <input type="checkbox" checked={done[n]} onChange={()=>up('sched',s=>({...s,date:today,done:done.map((x,j)=>j===n?!x:x)}))}/><span className="text-sm flex-1">{l}</span>
+        <input className="w-28" aria-label={l+' time'} value={db.sched.times[n]} onChange={e=>up('sched',s=>({...s,times:s.times.map((x,j)=>j===n?e.target.value:x)}))}/></label>)}</div>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+        <div className="card glow" style={{'--g':SUB[t.s][1]+'26'}}>
+          <Seg v={t.mode} disabled={busy} set={k=>setTimer({mode:k,phase:'focus'})} o={[['50','50/10'],['90','90/20'],['sw','Stopwatch']]}/>
+          <div className="my-4"><Ring size={224} w={10} c={t.phase==='break'?'#34D399':SUB[t.s][1]} p={t.mode==='sw'?(elapsed(t,now)%3600)/3600:elapsed(t,now)/cap(t)}><div className="kpi text-5xl">{face}</div><div className="text-xs text-slate-400 mt-2">{t.phase==='break'?'Break':'Focus'}</div></Ring></div>
+          <div className="grid grid-cols-3 gap-2 mb-3">
+            <select aria-label="Subject" disabled={busy} value={t.s} onChange={e=>setTimer({s:e.target.value,ch:ch.find(c=>c.s===e.target.value)?.id||''})}>{Object.entries(SUB).map(([k,v])=><option key={k} value={k}>{v[0]}</option>)}</select>
+            <select aria-label="Chapter" disabled={busy} value={t.ch} onChange={e=>setTimer({ch:e.target.value})}>{ch.filter(c=>c.s===t.s).map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select>
+            <select aria-label="Activity" disabled={busy} value={t.act} onChange={e=>setTimer({act:e.target.value})}>{ACTS.map(a=><option key={a}>{a}</option>)}</select></div>
+          <div className="flex gap-2 justify-center"><button className="btn on" onClick={toggle}>{t.on?'Pause':'Start'}</button><button className="btn" disabled={!busy&&t.phase==='focus'} onClick={()=>finish(false)}>{t.phase==='break'?'Skip break':'Finish & log'}</button><button className="btn" onClick={()=>setTimer({on:false,acc:0,phase:'focus'})}>Reset</button></div>
+        </div>
+        <div className="card"><h2>Highest-ROI queue</h2>{queue.map(({c,n,s,score},j)=><div key={c.id} className="flex items-center gap-3 py-2 border-b border-[#1C2331]">
+          <span className="text-2xl font-bold" style={{color:SUB[c.s][1]}}>{j+1}</span><div className="flex-1 min-w-0"><div>{c.name}</div><div className="text-xs text-gray-400">{c.w} weight, confidence {c.conf}/5, <span className={s>14?'text-rose-400':''}>{s}d stale</span>, mistakes: {n}</div></div>
+          <span className="text-sm" title="ROI score">{score}</span><button className="btn" disabled={busy} onClick={()=>setTimer({s:c.s,ch:c.id,act:'Revision',phase:'focus'})}>Load in timer</button></div>)}
+          <p className="text-xs text-gray-500 mt-2">Score: weight (30/18/8) + 8 × (5 − confidence) + half the stale days (+10 after 14) + 9 per mistake. Mastered chapters count 60%.</p></div>
+        <div className="card"><h2>Today’s 3 non-negotiables</h2>{tops.map((x,n)=><div key={n} className="flex items-center gap-2 mb-2"><input type="checkbox" aria-label={'Done '+(n+1)} checked={x.ok} onChange={()=>setTop(n,{ok:!x.ok})}/><input className={'flex-1 '+(x.ok?'line-through opacity-60':'')} value={x.t} onChange={e=>setTop(n,{t:e.target.value})}/></div>)}
+          <Bar l="Studied today" v={(byDay[today]||0)/60} max={cfg.hrs} c="#22D3EE" t={((byDay[today]||0)/60).toFixed(1)+' of '+cfg.hrs+' h'}/></div>
+        <div className="card overflow-x-auto"><h2>{streak}-day streak</h2><div className="grid grid-rows-7 grid-flow-col gap-1 w-max">{Array.from({length:84},(_,n)=>{const d=ago(83-n),m=byDay[d]||0,l=d+': '+(m/60).toFixed(1)+' h';
+          return <button key={d} title={l} aria-label={l} onClick={()=>setPick(l)} className="w-4 h-4 rounded-sm" style={{background:m?'rgba(34,211,238,'+Math.min(1,0.2+m/((cfg.hrs||8)*75))+')':'#1C2331'}}/>})}</div><div className="text-xs text-gray-400 mt-2">{pick||'Last 12 weeks. Tap a day for hours.'}</div></div>
+      </div></>};
+
+  const syllabus=()=>{
+    const rows=ch.filter(c=>(ui.cls==='All'||String(c.cls)===ui.cls)&&(ui.sub==='All'||SUB[c.s][0]===ui.sub||c.sub===ui.sub)&&(!ui.back||c.back)&&(!ui.over||stale(c)>14)&&c.name.toLowerCase().includes(ui.find.toLowerCase()));
+    return <>
+      <div className="flex flex-wrap items-center gap-2"><Seg v={ui.cls} set={v=>setUI('cls',v)} o={[['11','11th Revision'],['12','12th Current'],['All','All']]}/>
+        {[['back','Backlog'],['over','Overdue']].map(([k,l])=><button key={k} className={'btn '+(ui[k]?'!border-rose-400 text-rose-400':'')} onClick={()=>setUI(k,!ui[k])}>{l}</button>)}
+        <input placeholder="Search chapter" value={ui.find} onChange={e=>setUI('find',e.target.value)}/><button className="btn on" onClick={openCh}>+ Add chapter</button></div>
+      <div><Seg v={ui.sub} set={v=>setUI('sub',v)} o={opt(['All','Physics','Chemistry','Physical','Organic','Inorganic','Maths'])}/></div>
+      <p className="text-xs text-slate-500">{rows.length} chapters. Overdue means not revised for more than 14 days.</p>
+      <div className="grid grid-cols-1 xl:grid-cols-2 gap-3">{rows.map(c=><div key={c.id} className="card lift">
+        <div className="flex items-center gap-2"><span className="w-2.5 h-2.5 rounded-full shrink-0" style={{background:SUB[c.s][1]}}/><div className="flex-1 min-w-0 font-bold">{c.name} <span className="text-xs font-normal text-slate-500">{c.cls} {c.sub}</span></div>
+          {stale(c)>14&&<span className="chip text-rose-400">{stale(c)}d old</span>}<Del on={()=>{drop('ch',c.id);if(t.ch===c.id)setTimer({ch:ch.find(x=>x.s===t.s&&x.id!==c.id)?.id||'',on:false,acc:0})}}/></div>
+        <div className="grid grid-cols-6 gap-1 my-3">{STAGES.map((st,n)=><button key={st} aria-pressed={n<c.stage} className="text-[11px] leading-tight py-2 rounded-lg transition-colors" style={{background:n<c.stage?SUB[c.s][1]:'#0E1219',color:n<c.stage?'#07090D':'#94a3b8'}} onClick={()=>setCh(c.id,{stage:c.stage===n+1?n:n+1})}>{st}</button>)}</div>
+        <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+          <span className="flex items-center gap-1">Confidence{[1,2,3,4,5].map(n=><button key={n} aria-label={'Confidence '+n} className="w-4 h-4 rounded-full" style={{background:n<=c.conf?SUB[c.s][1]:'#334155'}} onClick={()=>setCh(c.id,{conf:n})}/>)}</span>
+          <select aria-label="Weightage" value={c.w} onChange={e=>setCh(c.id,{w:e.target.value})}>{['H','M','L'].map(n=><option key={n}>{n}</option>)}</select>
+          <input type="date" aria-label="Last revised" className={stale(c)>14?'!border-rose-400':''} value={c.last} onChange={e=>e.target.value&&setCh(c.id,{last:e.target.value})}/>
+          <button className={'btn '+(c.back?'!border-rose-400 text-rose-400':'')} aria-pressed={c.back} onClick={()=>setCh(c.id,{back:!c.back})}>Backlog</button>
+          <input className="flex-1" aria-label="Source or book" placeholder="Source or book" value={c.src} onChange={e=>setCh(c.id,{src:e.target.value})}/></div></div>)}</div></>};
+
+  const vault=()=>{
+    const f=ui.qf||'All',edit=(id,x)=>up('qs',l=>l.map(y=>y.id===id?{...y,...x}:y));
+    const list=db.qs.filter(x=>f==='All'||(f==='Duplicates'&&dup[x.id]?.kind==='dup')||(f==='Repeats'&&dup[x.id]?.kind==='rep')||(f==='Unsolved'&&!x.solved&&!x.skip));
+    return <div className="card glow" style={{'--g':'rgba(167,139,250,.16)'}}>
+      <div className="flex flex-wrap items-center gap-2 mb-3"><h2 className="mr-auto">Question vault</h2><button className="btn" onClick={openQ}>+ Add question</button><button className="btn !border-violet-400 text-violet-300" disabled={!pendingDup} onClick={merge}>Skip {pendingDup} duplicate copies</button></div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">{[...new Set(db.qs.map(x=>x.book))].map(b=>{const all=db.qs.filter(x=>x.book===b),live=all.filter(x=>!x.skip),done=live.filter(x=>x.solved).length;
+        return <div key={b} className="card lift !p-3 flex items-center gap-3"><div><Ring size={52} w={5} c="#A78BFA" p={done/(live.length||1)}><span className="text-[11px]">{done}/{live.length}</span></Ring></div><div><div className="text-sm font-bold">{b}</div><div className="text-xs text-slate-400">{all.filter(x=>dup[x.id]?.kind==='dup').length} duplicates, {all.filter(x=>dup[x.id]?.kind==='rep').length} repeats</div></div></div>})}</div>
+      <Seg v={f} set={v=>setUI('qf',v)} o={opt(['All','Duplicates','Repeats','Unsolved'])}/>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 mt-3 max-h-[70vh] overflow-auto">{list.map(x=>{const d=dup[x.id];return <div key={x.id} className={'card lift !p-4 '+(d?'!border-violet-400':'')}>
+        <div className="text-xs text-slate-400">{x.book}, Q{x.no}, {nm(x.ch)}</div>
+        <p className={'text-sm my-2 '+(x.skip?'line-through opacity-50':'')}>{x.text}</p>
+        {d&&<div className="text-xs text-violet-300 mb-2">{d.kind==='dup'?'Duplicate of ':'Same pattern, new numbers: '}{d.of.book} Q{d.of.no}{d.of.solved?' (already solved)':''}</div>}
+        <div className="flex items-center gap-2"><button className={'btn '+(x.solved?'on':'')} onClick={()=>edit(x.id,{solved:!x.solved})}>{x.solved?'Solved':'Mark solved'}</button><button className="btn" onClick={()=>edit(x.id,{skip:!x.skip})}>{x.skip?'Restore':'Skip'}</button>
+          <span className="ml-auto"><Del on={()=>up('qs',l=>l.filter(y=>y.id!==x.id).map(y=>dup[y.id]?.of.id===x.id?{...y,skip:false}:y))}/></span></div></div>})}
+        {!list.length&&<p className="text-sm text-slate-500">No questions match this filter.</p>}</div></div>};
+
+  const pyq=()=>{
+    const list=ch.filter(c=>ui.scope==='All'||(ui.scope==='Backlog'?c.back:String(c.cls)===ui.scope));
+    const rm=list.reduce((a,c)=>a+Math.max(0,c.mt-c.main),0),ra=list.reduce((a,c)=>a+Math.max(0,c.at-c.adv),0);
+    const dl=cfg.se?Math.max(0,days(cfg.se,cfg.ss>today?cfg.ss:today)+1):0;
+    const wk=db.drills.filter(d=>d.d>ago(7)&&d.d<=today).reduce((a,d)=>a+d.att,0)/7;
+    return <>
+      {vault()}
+      <div className="card"><h2>Sprint pace calculator</h2>
+        <select value={ui.scope} onChange={e=>setUI('scope',e.target.value)}><option value="All">All chapters</option><option value="11">Class 11</option><option value="12">Class 12</option><option>Backlog</option></select>
+        <div className="grid grid-cols-2 md:grid-cols-5 gap-2 mt-3">{[['Main remaining',rm],['Adv remaining',ra],['Sprint days left',dl],['Needed per day',dl?Math.ceil((rm+ra)/dl):'Window over'],['Your 7-day average',wk.toFixed(1)]].map(([l,v])=><div key={l}><div className="text-2xl font-bold">{v}</div><div className="text-xs text-gray-400">{l}</div></div>)}</div></div>
+      <div className="card"><Form inline {...logForm}/></div>
+      <div className="card"><h2>Chapter quotas (done of target)</h2><div className="grid grid-cols-1 lg:grid-cols-2 gap-3 max-h-[60vh] overflow-auto">
+        {list.map(c=><div key={c.id} className="card lift !p-3"><div className="text-sm font-bold mb-2">{c.name}</div>{[['Main','main','mt'],['Adv','adv','at']].map(([l,k,g])=><div key={k} className="flex items-center gap-2 text-xs mb-1"><span className="w-9">{l}</span>
+          {[k,g].map(f=><input key={f} type="number" min="0" aria-label={c.name+' '+f} className="w-16" value={c[f]} onFocus={e=>e.target.select()} onChange={e=>setCh(c.id,{[f]:Math.max(0,+e.target.value)})}/>)}
+          <div className="flex-1 h-2 rounded-full bg-[#0E1219]"><div className="h-2 rounded-full transition-all duration-700" style={{width:Math.min(100,c[k]/(c[g]||1)*100)+'%',background:SUB[c.s][1]}}/></div></div>)}</div>)}</div></div>
+      <div className="card overflow-x-auto"><div className="flex justify-between"><h2>Drill log</h2><button className={'btn '+(ui.advOnly?'on':'')} onClick={()=>setUI('advOnly',!ui.advOnly)}>Advanced only</button></div>
+        <table><thead><tr>{['Date','Chapter','Level','Book','Attempted','Correct','Accuracy',''].map((h,n)=><th key={n}>{h}</th>)}</tr></thead><tbody>
+        {db.drills.filter(r=>!ui.advOnly||r.type==='Adv').sort((a,b)=>b.d.localeCompare(a.d)).map(r=><tr key={r.id}><td>{r.d}</td><td>{nm(r.ch)}</td><td>{r.type}</td><td>{r.book}</td><td>{r.att}</td><td>{r.cor}</td><td>{Math.round(r.cor/r.att*100)}%</td><td><Del on={()=>delDrill(r)}/></td></tr>)}</tbody></table></div></>};
+
+  const lab=()=>{
+    const tests=[...db.tests].sort((a,b)=>a.ed.localeCompare(b.ed));
+    const total=x=>x.p+x.c+x.m;
+    const bal=k=>{const m=tests.reduce((a,x)=>a+x.max/3,0);return m?Math.round(tests.reduce((a,x)=>a+x[k],0)/m*100):0};
+    const counts=TAGS.map(g=>db.miss.filter(m=>m.tag===g).length);
+    const due=db.miss.map(m=>({m,n:m.r.indexOf(false)})).filter(x=>x.n>=0&&days(today,x.m.d)>=GAPS[x.n]);
+    const tick=(m,n)=>upsert('miss',{...m,r:m.r.map((v,j)=>j===n?!v:v)});
+    return <>
+      <div className="flex gap-2"><button className="btn on" onClick={()=>openTest()}>+ Log test</button><button className="btn" onClick={()=>openMiss()}>+ Add mistake</button></div>
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="card"><h2>Score trend</h2><Line pts={tests.map(x=>({x:x.ed.slice(5),y:Math.round(total(x)/x.max*100)}))}/></div>
+        <div className="card"><h2>Subject balance</h2>{[['p','P'],['c','C'],['m','M']].map(([k,s])=><Bar key={k} l={SUB[s][0]} v={bal(k)} max={100} c={SUB[s][1]} t={bal(k)+'%'}/>)}<p className="text-xs text-gray-500">Assumes equal marks per subject.</p></div>
+        <div className="card"><h2>Error types</h2>{TAGS.map((g,n)=><Bar key={g} l={g} v={counts[n]} max={Math.max(...counts)} c="#FB7185"/>)}</div></div>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">{tests.map(x=><div key={x.id} className="card lift">
+        <div className="flex items-center gap-3"><div><Ring p={total(x)/x.max} c="#22D3EE" size={76}><b className="kpi text-xl">{total(x)}</b><div className="text-[10px] text-slate-500">of {x.max}</div></Ring></div>
+          <div className="flex-1 min-w-0"><div className="font-bold">{x.name}</div><div className="text-xs text-slate-400">{x.type} test on {x.ed}, result {x.rd}, accuracy {x.acc}%</div></div>
+          <button className="p-1" aria-label="Edit test" onClick={()=>openTest(x)}><Ic n="Pencil" s={15}/></button><Del on={()=>drop('tests',x.id)}/></div>
+        <div className="flex flex-wrap gap-2 mt-3">{[['p','P'],['c','C'],['m','M']].map(([k,sb])=><span key={k} className="chip" style={{color:SUB[sb][1]}}>{SUB[sb][0]} <b>{x[k]}</b></span>)}</div>
+        <div className="text-xs text-slate-400 mt-2">{x.note}</div></div>)}</div>
+      <div className="card"><h2>Re-attempt queue: {due.length} due</h2>{due.map(({m,n})=><div key={m.id} className="flex justify-between gap-2 text-sm py-1"><span><span className="text-rose-400">Day {GAPS[n]}</span> {nm(m.ch)}: {m.note}</span><button className="btn" onClick={()=>tick(m,n)}>Done</button></div>)}{!due.length&&<p className="text-sm text-gray-500">Nothing due today.</p>}</div>
+      <div className="card"><div className="flex justify-between"><h2>Mistake notebook</h2><select aria-label="Filter by tag" value={ui.tag} onChange={e=>setUI('tag',e.target.value)}>{['All',...TAGS].map(g=><option key={g}>{g}</option>)}</select></div>
+        {db.miss.filter(m=>ui.tag==='All'||m.tag===ui.tag).map(m=><div key={m.id} className="py-2 border-b border-[#1C2331] text-sm"><div className="flex justify-between gap-2"><span><span className="text-rose-400">[{m.tag}]</span> {nm(m.ch)} <span className="text-gray-500">{m.d}</span></span>
+          <span className="whitespace-nowrap"><button className="p-1" aria-label="Edit mistake" onClick={()=>openMiss(m)}><Ic n="Pencil" s={15}/></button><Del on={()=>drop('miss',m.id)}/></span></div><div>{m.note}</div>
+          <div className="flex flex-wrap gap-3 text-xs text-gray-400 mt-1">{GAPS.map((g,n)=><label key={g}><input type="checkbox" checked={m.r[n]} onChange={()=>tick(m,n)}/> {g}-day ({plus(m.d,g).slice(5)})</label>)}</div></div>)}</div></>};
+
+  const save=async(filename,data)=>{setDump('');try{
+      if(window.claude?.use){const dlc=await window.claude.use('downloads');if(!dlc)throw 0;await dlc.save({filename,data})}
+      else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=filename;a.click()}
+      setMsg(filename+' exported.')}
+    catch(e){if(e?.code==='declined')return setMsg('Export cancelled.');setMsg('Download unavailable here. Copy the text below.');setDump(data)}};
+  const csv=()=>[['Name','Type','Exam date','Result date','Physics','Chemistry','Maths','Total','Max','Accuracy %','Comparison'],...db.tests.map(x=>[x.name,x.type,x.ed,x.rd,x.p,x.c,x.m,x.p+x.c+x.m,x.max,x.acc,x.note])].map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(',')).join('\n');
+
+  const data=()=><>
+    <div className="card grid grid-cols-2 md:grid-cols-4 gap-3">{[['s1','Main 2028 Session 1','date'],['s2','Main 2028 Session 2','date'],['adv','Advanced 2028','date'],['ss','Sprint start','date'],['se','Sprint end','date'],['hrs','Daily hour target','number'],['mq','Main PYQ quota','number'],['aq','15-year Adv PYQ quota','number']].map(([k,l,type])=>
+      <label key={k} className="text-xs text-gray-400 flex flex-col gap-1">{l}<input type={type} value={cfg[k]} onFocus={e=>type==='number'&&e.target.select()} onChange={e=>setCfg(k,type==='number'?Math.max(0,+e.target.value):e.target.value)}/></label>)}
+      <button className="btn col-span-2" onClick={()=>{up('ch',l=>l.map(c=>({...c,mt:cfg.mq,at:cfg.aq})));setMsg('Quotas applied to all chapters.')}}>Apply quotas to all chapters</button></div>
+    <div className="card flex flex-wrap gap-2 items-center">
+      <button className="btn" onClick={()=>save('beast-os-backup.json',JSON.stringify(db))}>Export JSON</button>
+      <label className="btn cursor-pointer">Import JSON<input type="file" accept=".json,application/json" className="hidden" onChange={e=>{const f=e.target.files[0];e.target.value='';f&&f.text().then(s=>{const d=migrate(JSON.parse(s));if(!valid(d))throw 0;setDb(d);setMsg('Backup restored.')}).catch(()=>setMsg('That file is not a Beast OS backup.'))}}/></label>
+      <button className="btn" onClick={()=>save('jee-tests.csv',csv())}>Export tests CSV</button>
+      <Del label="Reset to seed data" on={()=>{setDb(d=>({...seed(),ui:d.ui}));setMsg('Seed data restored.')}}/>
+      
+      {dump&&<textarea readOnly rows="6" className="w-full" value={dump} onFocus={e=>e.target.select()}/>}</div></>;
+
+  const cmds=[...VIEWS.map(([l],n)=>['Go to '+l,()=>setUI('view',n)]),['Start or pause timer',toggle],['Finish and log timer',()=>finish(false)],['Log questions',()=>setForm(logForm)],['Log mock test',()=>openTest()],['Add mistake',()=>openMiss()],['Add chapter',openCh],['Add question',openQ]];
+  const found=cmds.filter(c=>(pal!=='add'||/^(Add|Log)/.test(c[0]))&&c[0].toLowerCase().includes(q.toLowerCase()));
+  const run=c=>{if(c){setPal(false);c[1]()}};
+
+  return <div className="flex min-h-screen">
+    <aside className={'shrink-0 sticky top-0 self-start h-screen bg-[#0E1219] border-r border-[#1C2331] p-2 flex flex-col gap-1 '+(ui.open?'w-52':'w-14')}>
+      <button className="p-2 flex gap-2 items-center font-bold" aria-label="Toggle sidebar" onClick={()=>setUI('open',!ui.open)}><Ic n="Menu"/>{ui.open&&'Beast OS 2028'}</button>
+      {VIEWS.map(([l,icon],n)=><button key={l} title={l} aria-label={l} onClick={()=>setUI('view',n)} className={'p-2 flex gap-2 items-center text-sm text-left rounded-lg '+(ui.view===n?'bg-[#1C2331] text-cyan-400':'text-gray-400')}><Ic n={icon}/>{ui.open&&<><span className="flex-1">{l}</span>{badge[n]&&<span className={'chip !px-2 !py-0 '+tone[n]}>{badge[n]}</span>}</>}</button>)}</aside>
+    <main className="flex-1 min-w-0 p-3 md:p-5">
+      <header className="glass flex flex-wrap items-center gap-2 -mx-3 md:-mx-5 -mt-3 md:-mt-5 mb-4 px-3 md:px-5 py-3">
+        <h1 className="mr-auto text-lg font-extrabold">{VIEWS[ui.view][0]}</h1>
+        <span className="chip text-cyan-300">{pill}</span>
+        {[['S1','s1'],['S2','s2'],['Adv','adv']].map(([l,k])=>{const n=days(cfg[k],today);return <span key={k} className="chip hidden lg:inline">{l} <b>{n>=0?n+'d':'--'}</b></span>})}
+        <button className="chip" onClick={toggle}>{t.on?'Pause ':'Start '}<b>{face}</b></button>
+        <button className="btn on" onClick={()=>{setPal('add');setQ('');setSel(0)}}>+ Quick add</button>
+        <button className="btn" aria-label="Command palette" onClick={openPal}>⌘K</button>
+      </header>
+      <div key={ui.view} className="view grid grid-cols-1 gap-4">{[command,syllabus,pyq,lab,data][ui.view]()}</div></main>
+    {msg&&<div className="toast" role="status">{msg}</div>}
+    {form&&<Form key={form.title} {...form} close={()=>setForm(null)}/>}
+    {pal&&<div className="fixed inset-0 z-50 bg-black/70 p-3 flex justify-center items-start" onClick={()=>setPal(false)}><div className="card view w-full max-w-md mt-12" onClick={e=>e.stopPropagation()}>
+      <input autoFocus className="w-full mb-2" placeholder="Type a command" value={q} onChange={e=>{setQ(e.target.value);setSel(0)}} onKeyDown={e=>{if(e.key==='Enter')run(found[sel]);if(e.key==='ArrowDown'){e.preventDefault();setSel(Math.min(sel+1,found.length-1))}if(e.key==='ArrowUp'){e.preventDefault();setSel(Math.max(sel-1,0))}}}/>
+      {found.map((c,n)=><button key={c[0]} className={'block w-full text-left text-sm px-2 py-1.5 rounded '+(n===sel?'bg-[#1C2331]':'')} onClick={()=>run(c)}>{c[0]}</button>)}</div></div>}
+  </div>;
+}
+const root=document.getElementById('root');root.style.padding=0;
+ReactDOM.createRoot(root).render(<App/>);
+</script>
+<script>
+/* PWA setup only: touches no app state or storage */
+(() => {
+  const web = /^https?:$/.test(location.protocol);
+  const icon = document.querySelector('link[rel="icon"]').href;
+  const img = new Image();
+  img.onload = () => {
+    const png = s => {
+      const c = document.createElement('canvas');
+      c.width = c.height = s;
+      c.getContext('2d').drawImage(img, 0, 0, s, s);
+      return c.toDataURL('image/png');
+    };
+    document.querySelector('link[rel="apple-touch-icon"]').href = png(180);
+    if (!web) return;
+    const url = location.href.split('#')[0];
+    const manifest = {
+      name: 'JEE 2028 Beast OS', short_name: 'JEE 2028',
+      start_url: url, scope: new URL('./', url).href, display: 'standalone',
+      background_color: '#07090d', theme_color: '#07090d',
+      icons: [
+        { src: icon, sizes: 'any', type: 'image/svg+xml', purpose: 'any maskable' },
+        { src: png(192), sizes: '192x192', type: 'image/png' },
+        { src: png(512), sizes: '512x512', type: 'image/png' }
+      ]
+    };
+    const link = document.createElement('link');
+    link.rel = 'manifest';
+    link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+    document.head.appendChild(link);
+  };
+  img.src = icon;
+  // Register sw.js only if it exists next to this file
+  if (web && window.isSecureContext && 'serviceWorker' in navigator) {
+    fetch('sw.js', { method: 'HEAD' })
+      .then(r => r.ok && /javascript/.test(r.headers.get('content-type')) && navigator.serviceWorker.register('sw.js'))
+      .catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
